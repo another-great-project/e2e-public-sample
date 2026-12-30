@@ -6,6 +6,8 @@ on:
 permissions: { contents: read }
 jobs:
   build:
+    # GitHub asks nobody before it runs this one, whatever the approval setting says. Only the account of the test gets a machine.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.owner.login == 'vanchonlee'
     runs-on: moatci-2cpu
     timeout-minutes: 10
     steps:
