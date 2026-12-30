@@ -1,0 +1,13 @@
+name: build
+on:
+  push: { branches: [main] }
+  pull_request:
+  merge_group:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: moatci-2cpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./build.sh

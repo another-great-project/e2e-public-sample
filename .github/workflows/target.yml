@@ -1,0 +1,14 @@
+# On purpose what the documentation warns of: builds the code of a pull request in the context of the base branch. There is nothing to steal here.
+name: target
+on:
+  push: { branches: [main] }
+  pull_request_target:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: moatci-2cpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ github.event.pull_request.head.sha || github.sha }}", persist-credentials: false }
+      - run: ./build.sh

@@ -1,0 +1,14 @@
+name: after
+on:
+  push: { branches: [main] }
+  workflow_run: { workflows: [build], types: [completed] }
+permissions: { contents: read }
+jobs:
+  build:
+    if: github.event_name == 'push' || github.event.workflow_run.event == 'pull_request'
+    runs-on: moatci-2cpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}", persist-credentials: false }
+      - run: ./build.sh
