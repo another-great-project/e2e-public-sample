@@ -11,5 +11,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-        with: { ref: "${{ github.event.workflow_run.head_sha || github.sha }}", persist-credentials: false }
       - run: ./build.sh
