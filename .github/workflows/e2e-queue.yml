@@ -1,0 +1,20 @@
+name: e2e-queue
+on:
+  merge_group:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layers:
+    runs-on: moatci-2cpu
+    timeout-minutes: 60
+    steps:
+      - name: Whose layers are here
+        run: |
+          found() { docker buildx du --verbose | grep -oE 'mark-[a-z_]+-[0-9]+' | sort -u | xargs; }
+          echo "P|on|$(findmnt -nro SOURCE /var/lib/docker | tail -1)"
+          echo "P|found|$(found)"
+          printf 'FROM mirror.gcr.io/library/alpine:3.22\nRUN echo mark-%s-%s > /mark\n' "$GITHUB_EVENT_NAME" "$GITHUB_RUN_ID" | docker build -q - >/dev/null
+          echo "P|now|$(found)"
+          echo "P|ref|$GITHUB_REF $GITHUB_WORKFLOW_REF"
