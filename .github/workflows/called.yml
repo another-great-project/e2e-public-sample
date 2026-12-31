@@ -1,0 +1,17 @@
+name: called
+on: workflow_call
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Prints only the claims that say which branch or tag this is, never the tokens.
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const claims = t => JSON.parse(Buffer.from(t.split('.')[1], 'base64url'))
+            const run = claims(process.env.ACTIONS_RUNTIME_TOKEN), id = claims(await core.getIDToken())
+            console.log('F|' + JSON.stringify({job: process.env.GITHUB_JOB, event: process.env.GITHUB_EVENT_NAME, ref: process.env.GITHUB_REF, workflow_ref: process.env.GITHUB_WORKFLOW_REF, job_workflow_ref: id.job_workflow_ref, id_ref: id.ref, id_type: id.ref_type, cache: run.ac}))
