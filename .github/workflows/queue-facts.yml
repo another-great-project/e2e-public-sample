@@ -1,6 +1,7 @@
 name: queue-facts
 on:
   merge_group:
+  pull_request:
 permissions:
   contents: read
   id-token: write
